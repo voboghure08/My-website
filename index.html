@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Typing Practice</title>
+  
+  <style>
+  
+    body {
+      font-family: Arial, sans-serif;
+      background-color: black;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #242928;
+      color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .quote {
+      font-size: 1.5rem;
+      margin: 20px 0;
+    }
+
+    .input-area {
+      background-color:#c6e6be;
+      width: 100%;
+      padding: 10px;
+      font-size: 1.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .correct {
+      color: green;
+    }
+
+    .incorrect {
+      color: red;
+    }
+
+    .start-btn {
+      margin: 20px auto;
+      padding: 10px 15px;
+      font-size: 1.2rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      font-weight: bold;
+    }
+
+    .start-btn:hover {
+      background-color: #a4c478;
+    }
+
+    #results {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .difficulty-select {
+      position: absolute;
+      top: 20px;
+      right: 10px;
+      padding: 10px;
+      font-size: 1.2rem;
+      border-radius: 5px;
+      background-color:  #c9c94f ;
+    }
+    
+  </style>  
+</head>
+
+
+<body>
+  <div class="container">
+    <h1 style =" font-size:2.85rem; color: #03ffff" >Typing Practice</h1>
+    <select id="difficulty" class="difficulty-select">
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+
+    <div id="quote" class="quote"></div>
+
+    <textarea id="input" class="input-area" rows="5" placeholder="Start typing here..." disabled></textarea>
+
+    <button class="start-btn" onclick="startTyping()">Start Typing</button>
+    <div id="results"></div>
+  </div>
+
+  <script>
+  
+    const quotes = {
+        
+      beginner: [
+        
+  "The cat is on the mat.",
+  "I like to run.",
+  "She has a red hat.",
+  "He plays with a ball.",
+  "We sit on the rug.",
+  "It is a sunny day.",
+  "The dog can bark.",
+  "I see a blue bird.",
+  "Mom makes a pie.",
+  "Dad drives the car.",
+  "We jump and play.",
+  "This is my toy.",
+  "I have a big box.",
+  "She eats an apple.",
+  "He drinks milk.",
+  "I like my bike.",
+  "The sun is hot.",
+  "We go to school.",
+  "I wear my shoes.",
+  "The bell is loud.",
+  "I can read a book.",
+  "We ride the bus.",
+  "The fish can swim.",
+  "My pen is red.",
+  "She has long hair.",
+  "We eat lunch.",
+  "It is time to nap.",
+  "I like to draw.",
+  "He pets the cat.",
+  "She runs fast.",
+  "The flag is up.",
+  "We sing a song.",
+  "This is my desk.",
+  "The dog is big.",
+  "I have a toy car.",
+  "We play with blocks.",
+  "He makes a mess.",
+  "She helps me.",
+  "It is cold today.",
+  "I hug my mom.",
+  "We sit in class.",
+  "The bird can fly.",
+  "My hat is blue.",
+  "I like my teacher.",
+  "We walk to the park.",
+  "He has a green ball.",
+  "I eat a sandwich.",
+  "The cat likes fish.",
+  "We run in the yard.",
+  "She reads a book.",
+  "I jump on the bed.",
+  "Dad wears a hat.",
+  "I pack my bag.",
+  "We play outside.",
+  "My box is full.",
+  "The car is red.",
+  "I like to write.",
+  "She draws a house.",
+  "He kicks the ball.",
+  "We go to the zoo.",
+  "The pig is pink.",
+  "I clap my hands.",
+  "We bake a cake.",
+  "She has a doll.",
+  "He sees the moon.",
+  "The frog can hop.",
+  "I sit in a chair.",
+  "We eat at noon.",
+  "The cup is full.",
+  "She ties her shoes.",
+  "He points at the map.",
+  "The ball is round.",
+  "We feed the dog.",
+  "My bed is soft.",
+  "She likes dolls.",
+  "He likes trucks.",
+  "We play in the sand.",
+  "I wear a coat.",
+  "She paints a star.",
+  "The box is heavy.",
+  "We see the sun.",
+  "The cup is red.",
+  "I eat with a fork.",
+  "He likes to swim.",
+  "The snow is cold.",
+  "She climbs the hill.",
+  "We eat soup.",
+  "The bug is small.",
+  "I like the rain.",
+  "He jumps high.",
+  "She pets the dog.",
+  "We wash our hands.",
+  "The toy is fun.",
+  "The bell rings.",
+  "He opens the door.",
+  "She finds a rock.",
+  "We hear a bird.",
+  "I eat a banana.",
+  "She drinks juice.",
+  "He ties his tie.",
+  "We plant a tree.",
+  "The light is bright.",
+  "My book is new.",
+  "The truck is big.",
+  "She rides a bike.",
+  "He paints the wall.",
+  "We read at night.",
+  "I pack my lunch.",
+  "She jumps rope.",
+  "We play tag.",
+  "He sees a bug.",
+  "The kite flies.",
+  "I pet the cat.",
+  "She draws a cat.",
+  "We play a game.",
+  "He eats a hot dog.",
+  "The ball is blue.",
+  "My cup is full.",
+  "We eat fruit.",
+  "She skips rocks.",
+  "I open a gift.",
+  "The fish swims fast.",
+  "He plays music.",
+  "She dances well.",
+  "I look at stars.",
+  "He eats cake.",
+  "The duck is yellow.",
+  "I ride the train.",
+  "The cow says moo.",
+  "We eat snacks.",
+  "He blows bubbles.",
+  "She reads a note.",
+  "We paint with brushes.",
+  "I color with crayons.",
+  "He sees a cloud.",
+  "She has a red bow.",
+  "We go home.",
+  "I sleep at night.",
+  "The frog jumps.",
+  "I wear a shirt.",
+  "She sees a bee.",
+  "We take a nap.",
+  "He finds a coin.",
+  "I write my name.",
+  "She hugs her doll.",
+  "We drink water.",
+  "The apple is red.",
+  "He plays chess.",
+  "She skips fast.",
+  "We race to the tree.",
+  "He rides a horse.",
+  "She eats candy.",
+  "I wear boots.",
+  "We see a rainbow.",
+  "The flower is pink.",
+  "She wears a dress.",
+  "I look at bugs.",
+  "He throws the ball.",
+  "She opens a book.",
+  "I like the beach.",
+  "We pet the goat.",
+  "She finds a shell.",
+  "The bird sings.",
+  "He plays outside.",
+  "She eats grapes.",
+  "We like math.",
+  "He sees stars.",
+  "I bake cookies.",
+  "She draws a sun.",
+  "He reads aloud.",
+  "We walk to town.",
+  "The sky is blue.",
+  "She climbs a tree.",
+  "We fly a kite.",
+  "He rides fast.",
+  "The grass is green.",
+  "I see a turtle.",
+  "We build blocks.",
+  "He runs fast.",
+  "She skips ahead.",
+  "We jump rope.",
+  "He likes trains.",
+  "I eat cereal.",
+  "She wears glasses.",
+  "He picks a flower.",
+  "We tell stories.",
+  "I draw with chalk.",
+  "She plays the piano.",
+  "He drums on the desk.",
+  "We do our best.",
+  "The cake is sweet.",
+  "She picks apples.",
+  "We make music.",
+  "I use a pencil.",
+  "He reads a card.",
+  "She makes a list.",
+  "We sit quietly.",
+  "He catches a ball.",
+  "I see a spider.",
+  "She draws shapes.",
+  "He laughs a lot.",
+  "I sing a song.",
+  "She spins around.",
+  "He stacks cups.",
+  "I like spelling.",
+  "We learn words.",
+  "She draws a heart.",
+  "He finds a feather.",
+  "I ride a scooter.",
+  "She walks her dog.",
+  "We look for bugs.",
+  "I skip rocks.",
+  "She smiles big.",
+  "He rides his bike.",
+  "We jump high.",
+  "She waves hello.",
+  "He sits still.",
+  "I count to ten.",
+  "She pets a rabbit.",
+  "He draws a fish.",
+  "We see a whale.",
+  "I clap loud.",
+  "She eats rice.",
+  "He folds paper.",
+  "We sit in line.",
+  "I find a stick.",
+  "She writes letters.",
+  "He cuts paper.",
+  "We like to learn.",
+  "The wind is soft.",
+  "He feeds a duck.",
+  "She wears a ring.",
+  "I blow a balloon.",
+  "We climb stairs.",
+  "He writes a poem.",
+  "She sings softly.",
+  "We catch a bug.",
+  "I find a coin.",
+  "She hugs her friend.",
+  "He kicks a can.",
+  "We see the stars.",
+  "The apple falls.",
+  "He picks it up.",
+  "She laughs out loud.",
+  "I smile back.",
+  "We read the signs.",
+  "He rings a bell.",
+  "She drops her pen.",
+  "I help her.",
+  "We play chess.",
+  "He walks slow.",
+  "She jumps fast.",
+  "We paint stars.",
+  "He plays with a ball.",
+  "We sit on the rug.",  "It is a sunny day.",
+  "The dog can bark.",
+  "I see a blue bird.",
+  "Mom makes a pie.",
+  "Dad drives the car.",
+  "We jump and play.",  
+  "This is my toy.",  
+  "I have a big box.",
+  "She eats an apple.",
+  "He drinks milk.",
+  "I like my bike.",
+  "The sun is hot.",
+  "We go to school.", 
+  "I wear my shoes.",
+  "The bell is loud.",
+  "I can read a book.",
+  "We ride the bus.",
+  "The fish can swim.",
+  "My pen is red.",
+  "She has long hair.",
+  "We eat lunch.",
+  "It is time to nap.",
+  "I like to draw.",
+  "He pets the cat.",
+  "She runs fast.",
+  "The flag is up.",
+  "We sing a song.",
+  "This is my desk.",
+  "The dog is big.",
+  "I have a toy car.",
+  "We play with blocks.",
+  "He makes a mess.",
+  "She helps me.",
+  "It is cold today.",
+  "I hug my mom.",
+  "We sit in class.",
+  "The bird can fly.",
+  "My hat is blue.",
+  "I like my teacher.",
+  "We walk to the park.",
+  "He has a green ball.",
+  "I eat a sandwich.",
+  "The cat likes fish.",
+  "We run in the yard.",
+  "She reads a book.",
+  "I jump on the bed.",
+  "Dad wears a hat.",
+  "I pack my bag.",
+  "We play outside.",
+  "My box is full.",
+  "The car is red.",
+  "I like to write.",
+  "She draws a house.",
+  "He kicks the ball.",
+  "We go to the zoo.",
+  "The pig is pink.",
+  "I clap my hands.",
+  "We bake a cake.",
+  "She has a doll.",
+  "He sees the moon.",
+  "The frog can hop.",
+  "I sit in a chair.",
+  "We eat at noon.",
+  "The cup is full.",
+  "She ties her shoes.",
+  "He points at the map.",
+  "The ball is round.",
+  "We feed the dog.",
+  "My bed is soft.",
+  "She likes dolls.",
+  "He likes trucks.",
+  "We play in the sand.",
+  "I wear a coat.",
+  "She paints a star.",
+  "He lights a lamp.",
+  "She opens a box.",
+  "I clean the desk.",
+  "We talk in class.",
+  "He shows his toy.",
+  "She hugs the bear.",
+  "We dance together.",
+  "He pets a cat.",
+  "I tie my shoes.",
+  "She folds clothes.",
+  "We like reading.",
+  "He brings a ball.",
+  "She throws it.",
+  "We catch it.",
+  "He draws a smile.",
+  "She writes names.",
+  "We do puzzles.",
+  "He reads slow.",
+  "She eats pizza.",
+  "We drink milk.",
+  "He colors red.",
+  "She skips fast.",
+  "We sing songs.",
+  "He hugs mom.",
+  "She reads more.",
+  "We climb high.",
+  "He plays loud.",
+  "She writes neat.",
+  "We jump quick.",
+  "He looks left.",
+  "She looks right.",
+  "We sit calm.",
+  "He plays fair.",
+  "She claps soft.",
+  "We learn more.",
+  "He smiles big.",
+  "She listens close.",
+  "We work hard.",
+  "He runs quick.",
+  "She stops fast.",
+  "We laugh loud.",
+  "He counts toys.",
+  "She adds two.",
+  "We write well.",
+  "He reads next.",
+  "She points there.",
+  "We go now.",
+  "He climbs up.",
+  "She slides down.",
+  "We wait here.",
+  "He starts first.",
+  "She ends last.",
+  "We win big.",
+  "He cheers loud.",
+  "She feels proud.",
+  "We share toys.",
+  "He gives one.",
+  "She gets one.",
+  "We thank him.",
+  "He waves bye.",
+  "She waves back."
+  
+      ],
+            intermediate: [
+      
+"I need to send an email to my boss.\nShe asked for the report this morning.",
+  "We should buy groceries after work.\nThe fridge is almost empty now.",
+  "She called to confirm the meeting time.\nIt starts at exactly ten o'clock.",
+  "Please remember to lock the door.\nWe don't want to forget again.",
+  "He went to the bank this afternoon.\nHe needed to withdraw some cash.",
+  "I printed the flight tickets last night.\nMake sure you bring your passport.",
+  "Let’s check the weather before leaving.\nIt might rain later this evening.",
+  "I have to finish this project today.\nThe deadline is coming up fast.",
+  "She is learning to drive a car.\nHer test is scheduled for next week.",
+  "Can you please help me with this form?\nI’m not sure how to fill it out.",
+  "My laptop battery is almost dead.\nI need to find a charger soon.",
+  "He forgot to bring his lunch today.\nHe will probably buy something instead.",
+  "We are planning a trip to the beach.\nEveryone is excited about it.",
+  "She wants to enroll in a new course.\nIt starts next month on Monday.",
+  "I need to clean the house this weekend.\nIt’s starting to look very messy.",
+  "He always drinks coffee in the morning.\nIt helps him wake up faster.",
+  "She wears glasses when reading books.\nHer eyes get tired easily.",
+  "We have to return the books to the library.\nThey are due by tomorrow afternoon.",
+  "He scheduled a meeting with the client.\nIt's set for three in the afternoon.",
+  "Please check your calendar for updates.\nThere may be changes to the plan.",
+  "She wrote a shopping list last night.\nIt includes milk, eggs, and bread.",
+  "I forgot my keys on the kitchen table.\nNow I can't open the door.",
+  "They are fixing the road outside today.\nExpect a little traffic delay.",
+  "I went for a jog around the park.\nIt helps me clear my mind.",
+  "We need to submit the form online.\nThe link is in your inbox.",
+  "She printed the boarding passes early.\nIt’s better to be prepared in advance.",
+  "I’ll take my umbrella just in case.\nIt might start raining soon.",
+  "He always keeps notes during meetings.\nIt helps him remember details.",
+  "I cleaned the garage over the weekend.\nNow it looks neat and organized.",
+  "We ordered food from the new restaurant.\nThe delivery should arrive shortly.",
+  "He has a dentist appointment tomorrow.\nIt's at ten in the morning.",
+  "Please remind me to call the doctor.\nI keep forgetting every day.",
+  "They’re moving to a new apartment soon.\nIt has a beautiful balcony view.",
+  "She’s baking a cake for the party.\nI hope it turns out well.",
+  "He fixed the broken chair yesterday.\nNow it's as good as new.",
+  "Can you send me the presentation slides?\nI need them for the meeting.",
+  "They washed the car together on Sunday.\nIt was shining when they finished.",
+  "I packed lunch before leaving home.\nIt saves both time and money.",
+  "She installed a new app on her phone.\nIt helps her track her workouts.",
+  "I went to the post office last week.\nI had to mail a package.",
+  "We made a list of weekend tasks.\nNow we just have to complete them.",
+  "She organized all the kitchen drawers.\nNow everything is easy to find.",
+  "He lost his wallet on the train.\nLuckily someone returned it later.",
+  "I updated my profile picture today.\nIt was taken at the park.",
+  "She received a gift from her friend.\nIt made her smile all day.",
+  "Please write your name clearly here.\nWe need it for our records.",
+  "He learned how to cook this year.\nNow he enjoys trying new recipes.",
+  "I watched the movie last weekend.\nIt was better than I expected.",
+  "We found a shortcut through the alley.\nIt saves almost ten minutes.",
+  "He printed out the weekly schedule.\nIt’s posted near the main door.",
+  "She always reads before bedtime.\nIt helps her fall asleep faster.",
+  "We bought new curtains last month.\nThey match the room perfectly.",
+  "I need to charge my phone soon.\nIt’s already at five percent.",
+  "She downloaded the document from the drive.\nThen she shared it with the team.",
+  "He joined the gym in January.\nHe's already feeling more active.",
+  "Please update your address online.\nWe’ll need it for shipping.",
+  "We forgot to bring sunscreen.\nThe sun was really strong today.",
+  "I wrote down all the instructions.\nPlease follow them step by step.",
+  "He’s learning how to play guitar.\nPractice makes him better each day.",
+  "They adopted a dog from the shelter.\nHe’s very friendly and playful.",
+  "She left her notebook at school.\nWe’ll pick it up tomorrow morning.",
+  "We cleaned the living room today.\nIt looks much better now.",
+  "He found a great deal online.\nHe bought a phone for less.",
+  "Can you help set the dinner table?\nWe are expecting guests tonight.",
+  "She backed up all her files.\nIt’s important to save your work.",
+  "I ran out of printer ink again.\nI’ll order some more tonight.",
+  "They fixed the leaking pipe.\nNo more water on the floor.",
+  "He needs to replace the light bulb.\nThe room is too dark at night.",
+  "She wears a watch every day.\nIt helps her stay on schedule.",
+  "I opened the window for fresh air.\nIt’s getting stuffy in here.",
+  "They booked a hotel by the lake.\nThe view was very beautiful.",
+  "He prefers tea over coffee.\nIt makes him feel more relaxed.",
+  "Please keep your phone on silent.\nWe are about to start the exam.",
+  "I typed the notes very quickly.\nStill, I made no mistakes.",
+  "She made soup for dinner tonight.\nIt smells really delicious.",
+  "We recycled all the old newspapers.\nIt’s good for the environment.",
+  "He built a shelf in the garage.\nNow we can store more items.",
+  "I set three alarms this morning.\nStill, I almost overslept.",
+  "She wrapped the gift nicely.\nIt had a shiny blue ribbon.",
+  "We watched a movie last night.\nEveryone enjoyed it a lot.",
+  "He forgot to pay the bill.\nNow there’s a late fee.",
+  "Please print two copies of this file.\nOne for you and one for me.",
+  "I took the wrong train today.\nIt added an hour to my trip.",
+  "She organized the meeting notes.\nThey’re now easy to read.",
+  "He filled the tank with gas.\nThey were ready for the trip.",
+  "I found a parking spot nearby.\nIt saved us a lot of time.",
+  "She wears a hat in the sun.\nIt protects her from heat.",
+  "He arranged the chairs neatly.\nNow there’s space to walk.",
+  "We packed snacks for the road.\nIt’ll be a long drive.",
+  "Please check the tire pressure.\nWe don’t want a flat tire.",
+  "She baked cookies with her kids.\nThey had so much fun.",
+  "He sent the invoice by email.\nIt should arrive shortly.",
+  "I saved the document as a PDF.\nIt’s easier to share this way.",
+  "We called the plumber this morning.\nThe kitchen sink is leaking again.",
+  "He opened a savings account today.\nHe wants to start budgeting better.",
+  "She washed her shoes in the washer.\nNow they look almost brand new.",
+  "I organized my bookmarks online.\nNow I can find websites quickly.",
+
+  "The teacher gave us a new assignment today.\nWe must complete it by the end of the week.",
+  "I forgot my umbrella at home this morning.\nNow I have to walk in the rain.",
+  "The bakery near our house sells fresh bread daily.\nWe usually buy some every morning.",
+  "She cleaned her room before going out to play.\nHer mom was very proud of her.",
+  "My sister makes amazing chocolate chip cookies.\nWe all look forward to her baking days.",
+  "We had to wait in a long line at the bank.\nIt took nearly an hour to get our turn.",
+  "He practices piano for an hour every day.\nHis dedication is truly admirable.",
+  "I bought a new book from the local store.\nIt’s about space and planets.",
+  "The lights went out suddenly during dinner.\nWe had to finish our meal by candlelight.",
+  "She wears her favorite scarf on cold days.\nIt was a gift from her grandmother.",
+  "They adopted a puppy from the shelter today.\nIt’s playful and very friendly.",
+  "He helps his dad in the garden every weekend.\nThey grow vegetables and flowers together.",
+  "I received a postcard from my friend in Italy.\nShe is traveling across Europe this summer.",
+  "My phone battery died while I was outside.\nLuckily, my friend had a power bank.",
+  "We went to the museum for a school project.\nThere were many interesting exhibits to see.",
+  "He fixed his old bicycle by himself.\nNow it works like a brand new one.",
+  "We watched the sunrise from the hilltop.\nIt was a peaceful and beautiful moment.",
+  "My mom taught me how to sew a button.\nNow I can fix my clothes on my own.",
+  "She wrote a story about a talking cat.\nEveryone in the class loved her creativity.",
+  "We cleaned up the park after the picnic.\nIt felt good to leave the place tidy.",
+  "The doctor advised him to drink more water.\nStaying hydrated is very important.",
+  "They painted the classroom walls light blue.\nIt made the room feel more open and calm.",
+  "He volunteers at the library on weekends.\nHe enjoys helping people find books.",
+  "The chef prepared a delicious three-course meal.\nWe all thanked him for the lovely dinner.",
+  "We planted trees outside our school.\nEach student took care of one tree.",
+  "She folded the laundry and put it away.\nEverything looked neat and organized.",
+  "The students prepared a surprise for their teacher.\nShe was touched by their kindness.",
+  "We installed a bird feeder in our backyard.\nNow we see colorful birds every morning.",
+  "He set a timer to manage his study breaks.\nIt helped him stay focused and productive.",
+  "My brother is learning how to swim.\nHe practices in the pool every Saturday.",
+  "The weather forecast said it would rain today.\nWe remembered to carry our umbrellas.",
+  "Our dog loves to chase butterflies.\nIt’s always fun watching him in the garden.",
+  "We stayed in a tent during the camping trip.\nSleeping under the stars was magical.",
+  "She prepared a healthy breakfast every day.\nIt gives her energy to start the day.",
+  "He packed his lunch before leaving for work.\nIt saves him money and time.",
+  "They listened to soft music while reading.\nIt helped them relax after a busy day.",
+  "My cousin built a birdhouse with his dad.\nThey placed it on a tree in their yard.",
+  "The children helped set the table for dinner.\nThey felt proud to be part of the chores.",
+  "He organized his desk to reduce clutter.\nNow he finds things more easily.",
+  "We walked to the local market on Sunday.\nIt was full of fresh fruits and vegetables.",
+  "I cleaned my shoes before the school event.\nThey looked shiny and new again.",
+  "She borrowed a book from the public library.\nIt was about ancient civilizations.",
+  "We took turns presenting our science projects.\nEveryone had something unique to share.",
+  "He checked the oil level in the car.\nMaintenance keeps the vehicle running smoothly.",
+  "I called my grandmother to wish her well.\nShe was very happy to hear from me.",
+  "They organized a donation drive at school.\nMany people contributed clothes and books.",
+  "We prepared a meal for a neighbor in need.\nHelping others brings great joy.",
+  "She knitted a scarf for the winter.\nIt was soft, warm, and very colorful.",
+  "He drew a map of the school campus.\nIt helped new students find their way.",
+  "We made paper lanterns for the festival.\nThey lit up beautifully at night.",
+  "My sister cleaned out her old toys.\nShe donated them to a local shelter.",
+  "I made a list before going grocery shopping.\nIt helped me remember everything.",
+  "They planned a surprise party for their friend.\nEveryone kept the secret well.",
+  "We watched a movie together as a family.\nIt was a perfect Friday night.",
+  "She washed her hands before eating.\nStaying clean is important for good health.",
+  "He set up a small study corner at home.\nIt helps him focus better during homework.",
+  "The lights were dimmed for the performance.\nEveryone clapped at the end.",
+  "They visited the animal shelter last weekend.\nThey plan to adopt a pet soon.",
+  "I organized my bookshelf by category.\nNow I can find my books faster.",
+  "She baked muffins with chocolate chips.\nThey were soft, sweet, and delicious.",
+  "We played board games on a rainy afternoon.\nIt was a lot of fun indoors.",
+  "He painted a picture of a mountain scene.\nIt now hangs on the wall.",
+  "The school announced a field trip next month.\nEveryone is excited to go.",
+  "She wore gloves to keep her hands warm.\nIt was very cold outside.",
+  "He swept the leaves off the front porch.\nIt looked clean afterward.",
+  "They used flashcards to study for the quiz.\nIt helped them remember better.",
+  "We picked ripe tomatoes from the garden.\nFresh food always tastes best.",
+  "She helped her brother tie his shoelaces.\nHe was learning to do it himself.",
+  "He updated the calendar with new dates.\nIt helped him stay organized.",
+  "I turned off the lights before leaving.\nSaving energy is important.",
+  "We recycled paper and plastic at home.\nIt helps the environment.",
+  "She kept her backpack ready for school.\nEverything was neatly packed inside.",
+  "He washed the car on a sunny day.\nIt sparkled when he finished.",
+  "They listened carefully to the instructions.\nEveryone knew what to do.",
+  "We wrapped the gifts in colorful paper.\nThey looked beautiful under the tree.",
+  "She wore her seatbelt in the car.\nSafety always comes first.",
+  "He closed the windows before the storm.\nRain poured heavily outside.",
+  "We used reusable bags for shopping.\nIt reduces plastic waste.",
+  "I checked the time on my wristwatch.\nI didn’t want to be late.",
+  "They built a snowman in the yard.\nIt had a carrot nose and scarf.",
+  "He wiped the table after dinner.\nEverything looked neat again.",
+  "She organized her notes by subject.\nStudying became much easier.",
+  "We filled the water bottles before hiking.\nStaying hydrated is important.",
+  "He watered the plants in the evening.\nThey looked fresh the next day.",
+  "I helped my mom fold the laundry.\nIt was a good bonding moment.",
+  "She kept her shoes in the rack.\nThe hallway stayed tidy.",
+  "He charged his phone overnight.\nIt was ready for the day.",
+  "They cooked dinner together as a family.\nIt was fun and delicious.",
+  "We wiped the windows with a cloth.\nNow the view is clear.",
+  "She read a poem to the class.\nEveryone applauded at the end.",
+  "He polished his shoes before the exam.\nThey looked shiny and clean.",
+  "They opened the windows to let in air.\nThe room felt fresh and cool.",
+  "We cleaned our desks after school.\nIt was part of our routine.",
+  "She hung her jacket on the hook.\nEverything looked orderly.",
+  "He took notes during the meeting.\nThey were helpful for later.",
+  "I filled the birdbath with clean water.\nBirds came to drink and splash.",
+  "They fed the stray dogs near the gate.\nIt felt good to help them.",
+  "We planned our schedule for the week.\nNow we know what to do each day.",
+  "She set her alarm before going to bed.\nShe wanted to wake up early.",
+  "He placed his books on the shelf.\nEverything was in the right place."        
+         
+      ],
+           
+            advanced:   [
+           
+"She adjusted the tripod and framed the shot.\nClouds moved gently in the background.\nThe shutter clicked with precision.\nShe reviewed the image with a smile.\nPhotography gave her a new perspective.",
+  "He swept the garage floor after cleaning.\nDust rose and danced in sunlight.\nOld boxes were stacked neatly again.\nTools hung organized on the wall.\nThe space felt refreshed and useful.",
+  "They sorted old clothes for donation.\nMemories clung to each fabric.\nStill, they packed with grateful hearts.\nBoxes filled with folded kindness.\nHelping others lightened their load.",
+  "She formatted the document for submission.\nMargins and font size were adjusted.\nHeadings were bolded for clarity.\nCitations followed the proper style.\nPerfection came through structure.",
+  "He outlined the training schedule.\nExercises alternated between strength and cardio.\nRest days were built in wisely.\nNutrition tips were included too.\nBalance defined the plan.",
+  "They tested the new board game.\nRules were explained over snacks.\nLaughter erupted at every turn.\nStrategy mixed with lucky dice rolls.\nFun filled the entire afternoon.",
+  "She backed up her photos to the cloud.\nFolders sorted by year and event.\nDuplicates were deleted for space.\nEach upload reminded her of moments.\nDigital memories stayed safe.",
+  "He restocked the kitchen shelves.\nSpices lined up in neat rows.\nCans and grains sat alphabetically.\nContainers were labeled cleanly.\nCooking now felt easier.",
+  "They mapped constellations under the stars.\nA telescope pointed at Jupiter.\nThe night sky whispered ancient stories.\nBlankets kept them warm and still.\nThe universe stretched endlessly above.",
+  "She took an online language lesson.\nFlashcards helped memorize new words.\nPronunciations repeated until correct.\nDaily practice formed new habits.\nFluency grew step by step.",
+  "He washed the car in the driveway.\nSoap suds slid down the sides.\nTires were scrubbed and rinsed.\nWindows sparkled in the sun.\nClean wheels felt like a new ride.",
+  "She filed her digital receipts by month.\nA folder named 'Taxes' was created.\nSpreadsheets tracked every purchase.\nOrder replaced the paper chaos.\nEfficiency saved hours later.",
+  "They explored a museum downtown.\nAncient relics told timeless tales.\nEach exhibit invited curiosity.\nNotes were jotted in a notebook.\nLearning came alive through artifacts.",
+  "He reprogrammed the remote control.\nDevices synced with new settings.\nVolume and channels worked flawlessly.\nOld buttons had found new purpose.\nTech frustration finally eased.",
+  "She updated her online portfolio.\nNew work replaced older samples.\nBio and links were refreshed.\nVisitors navigated with ease.\nHer digital presence felt professional.",
+  "They roasted marshmallows by the fire.\nSticks turned slowly in orange light.\nCrackles echoed in the woods.\nChocolate and graham crackers awaited.\nThe taste of tradition warmed them.",
+  "He recorded notes during the seminar.\nBullet points organized by topic.\nKey quotes were highlighted fast.\nA summary followed each section.\nRetention improved dramatically.",
+  "She created a meal plan for the week.\nIngredients were listed by day.\nLeftovers rotated efficiently.\nGroceries matched the recipe needs.\nWaste reduced through preparation.",
+  "They installed shelves in the study.\nScrews turned firm into drywall.\nLevels ensured perfect alignment.\nBooks found new homes above.\nThe room felt taller somehow.",
+  "He assembled a model airplane carefully.\nTiny parts clicked into place.\nWings were painted with detail.\nThe finished craft stood proud.\nHobbies gave his hands purpose.",
+  "She listened to a podcast on leadership.\nStories inspired action and clarity.\nNotes were scribbled on her tablet.\nNew ideas sparked bold thinking.\nGrowth began with listening.",
+  "They tested recipes for the bake sale.\nCookies browned evenly in the oven.\nFrosting was piped with precision.\nTasters gave enthusiastic reviews.\nSweet success was inevitable.",
+  "He joined a virtual book club meeting.\nMembers discussed the plot twist.\nOpinions clashed and laughed.\nNew titles were added to the list.\nCommunity grew through literature.",
+  "She cleaned her inbox thoroughly.\nSpam and ads were deleted quickly.\nImportant emails were flagged.\nFolders helped sort conversations.\nDigital stress slowly disappeared.",
+  "They flew drones over the park.\nFootage showed winding trails below.\nNature looked cinematic from above.\nBatteries beeped after a smooth flight.\nTechnology met peaceful scenery.",
+  "He created a morning checklist.\nItems were simple but grounding.\nHydration, stretching, and journaling.\nCrossing them brought calm.\nRoutine shaped better days.",
+  "She wrote her resume from scratch.\nAccomplishments framed by clarity.\nSkills listed with relevance.\nDesign stayed clean and modern.\nConfidence echoed in each line.",
+  "They programmed a simple video game.\nSprites bounced across the screen.\nBugs were hunted one by one.\nA score counter kept players hooked.\nPride beamed through glowing pixels.",
+  "He designed a flyer for the event.\nBold fonts caught attention first.\nDetails aligned in clean sections.\nColors matched the brand palette.\nPrints came out perfectly.",
+  "She watched a documentary on oceans.\nWaves crashed in high-definition sound.\nCoral reefs glowed with life.\nPollution posed a serious threat.\nAwareness sparked a need for change.",
+  "They set up a mini home theater.\nSpeakers boomed with surround sound.\nCurtains blocked out the sun.\nSnacks were placed between cushions.\nMovie night felt like magic.",
+  "He updated his to-do list nightly.\nTasks moved from pending to done.\nPriorities were ranked with stars.\nDeadlines noted beside entries.\nProgress stayed visible and steady.",
+  "She learned embroidery from a tutorial.\nThreads pulled in rhythmic loops.\nPatterns emerged in soft colors.\nMistakes were patched with patience.\nThe hoop displayed tiny beauty.",
+  "They practiced yoga on the balcony.\nSunrise colored their mats golden.\nBreathing matched each movement.\nBalance improved with focus.\nInner peace lasted all morning.",
+  "He maintained his bike chain weekly.\nOiled links spun without resistance.\nBrakes were tightened and tested.\nTires filled to proper pressure.\nEvery ride now felt smoother.",
+  "She curated a playlist for study time.\nInstrumentals flowed without lyrics.\nBeats matched her reading rhythm.\nConcentration deepened naturally.\nMusic tuned her thoughts.",
+  "They assembled a puzzle on the table.\nEdges were found and placed.\nColors grouped in small piles.\nPieces clicked with satisfaction.\nHours passed without notice.",
+  "He cleaned the aquarium thoroughly.\nAlgae scraped from the glass.\nPlants trimmed and gravel shifted.\nFish swam through bubbles playfully.\nFresh water sparkled in light.",
+  "She recorded a voice memo on ideas.\nThoughts came fast and freely.\nPauses gave space to breathe.\nThe playback sparked more insights.\nCreativity grew in soundwaves.",
+  "They studied the night sky patiently.\nA telescope revealed Saturn’s rings.\nMeteor trails streaked above silently.\nEach star held a secret story.\nSilence added to the awe.",
+  "He reupholstered the dining chairs.\nFabric stretched across the frame.\nStaples clicked in rhythmic order.\nPatterns aligned perfectly.\nThe set looked brand new.",
+  "She created flashcards for exam prep.\nTerms and definitions flipped fast.\nColor-coded categories helped memory.\nDaily practice increased retention.\nConfidence grew card by card.",
+  "They edited their short film together.\nClips trimmed and transitions smoothed.\nMusic layered for emotion.\nTitles faded in like magic.\nFinal render brought applause.",
+  "He prepared an emergency kit.\nBatteries, food, and first aid included.\nA checklist taped to the lid.\nEach item checked for expiry.\nSafety meant staying ready.",
+  "She started a daily journaling habit.\nPages filled before breakfast.\nThoughts spilled in raw ink.\nPatterns appeared in reflection.\nClarity came through writing.",
+  "They coded a chatbot for fun.\nResponses matched input smoothly.\nLogic trees guided conversation.\nBugs turned into learning moments.\nThe bot finally made them laugh.",
+  "He arranged vinyl records alphabetically.\nCovers cleaned and sleeves replaced.\nGenres separated on each shelf.\nMusic played as he worked.\nThe collection looked stunning.",
+  "She scanned old photos into the cloud.\nEach one labeled with dates.\nFaces brought back childhood memories.\nAlbums created for every year.\nPreservation met nostalgia.",
+  "They practiced speeches with timers.\nVoice projection improved steadily.\nFiller words were cut down.\nGestures rehearsed in the mirror.\nDelivery became second nature.",
+  "He opened his laptop and reviewed the project files.\nThe deadline was approaching fast.\nEvery detail had to be perfect.\nHe revised the code one more time.\nThen he hit the submit button.",
+  "She brewed a fresh cup of coffee.\nThe aroma filled the entire kitchen.\nOutside, the rain tapped gently on the window.\nShe curled up with a book.\nIt was the perfect way to start the morning.",
+  "They hiked through the dense forest trail.\nBirds chirped overhead as leaves crunched beneath their boots.\nThe sunlight filtered through the tall trees.\nA gentle breeze cooled their faces.\nIt was a peaceful adventure.",
+  "He adjusted the camera settings carefully.\nLighting and focus had to be just right.\nThe model waited patiently on set.\nHe clicked the shutter with confidence.\nA perfect portrait appeared on the screen.",
+  "She organized her notes for the upcoming presentation.\nGraphs and bullet points were neatly aligned.\nThe audience would expect clarity and precision.\nShe practiced in front of the mirror.\nConfidence grew with every word.",
+  "The team gathered in the conference room.\nSlides flashed on the screen as ideas were shared.\nLaptops clicked with synchronized note-taking.\nThey debated strategies and future plans.\nA decision was finally reached.",
+  "He pulled the car into the garage slowly.\nThe engine quieted with a low hum.\nRain began to fall on the roof.\nHe grabbed his umbrella and groceries.\nA cozy evening awaited inside.",
+  "She scanned the grocery list twice.\nEach item was checked off one by one.\nThe aisles were crowded with shoppers.\nAt the checkout, she packed quickly.\nDinner plans were finally set.",
+  "He installed the new software update.\nThe screen flickered, then rebooted.\nSettings were configured carefully.\nHe tested every function thoroughly.\nEverything ran smoother than before.",
+  "She sat by the window, watching the sunset.\nColors shifted from orange to deep purple.\nThe day had been long and tiring.\nBut the view made it all worth it.\nShe smiled and closed her journal.",
+  "He set up his workstation before the meeting.\nThe microphone was checked for clarity.\nNotes were arranged neatly beside him.\nHe joined the video call on time.\nProfessionalism showed in every detail.",
+  "They planned their weekend trip meticulously.\nRoutes were mapped and supplies packed.\nThe kids were excited for the adventure.\nThey left early to beat the traffic.\nMemories were waiting to be made.",
+  "She cleaned the kitchen thoroughly.\nEvery surface sparkled under the lights.\nThe dishwasher hummed in the background.\nShe wiped down the counters again.\nOrder brought her peace of mind.",
+  "He typed out the final chapter quickly.\nThe story had reached its conclusion.\nCharacters felt like old friends.\nHe saved the document with satisfaction.\nAnother book was finally done.",
+  "She wrapped the gifts with great care.\nColorful paper and ribbons adorned each box.\nA tag with a name was added last.\nShe placed them beneath the tree.\nThe living room looked magical.",
+  "They assembled the furniture together.\nInstructions were spread across the floor.\nScrews and bolts clinked in the box.\nTeamwork made the task smoother.\nThe shelf stood tall by evening.",
+  "He folded the laundry into neat stacks.\nEach item found its proper drawer.\nThe scent of fresh fabric lingered.\nHe admired the organized closet.\nSmall tasks made a big difference.",
+  "She planted herbs in tiny clay pots.\nSoil dusted her hands lightly.\nEach seed was placed with care.\nShe watered them and smiled.\nA kitchen garden was now beginning.",
+  "He organized the digital files on his desktop.\nFolders were renamed for clarity.\nUnneeded documents were deleted.\nA backup was created for safety.\nEfficiency saved him future stress.",
+  "She reviewed the budget for the month.\nExpenses were tracked line by line.\nA few adjustments were necessary.\nSavings goals stayed in sight.\nFinancial planning kept her focused.",
+  "They played board games on a rainy evening.\nLaughter echoed through the living room.\nDice rolled and cards shuffled quickly.\nEach round brought friendly rivalry.\nQuality time filled the house.",
+  "He changed the flat tire in record time.\nTools were neatly stored in the trunk.\nHands greasy but proud, he stood up.\nThe spare held firm on the road.\nHe continued his journey undeterred.",
+  "She outlined her essay in five parts.\nEach section had a strong heading.\nArguments were built with evidence.\nThe introduction grabbed attention.\nThe conclusion tied everything together.",
+  "They painted the nursery bright yellow.\nBrushstrokes blended with cheerful energy.\nToys and books waited on the shelves.\nEvery detail felt filled with love.\nSoon, a new life would arrive.",
+  "He checked the weather before the hike.\nForecasts showed clear skies and sun.\nA hat and sunscreen were packed.\nWater bottles clinked in his bag.\nPreparedness kept him at ease.",
+  "She took notes during the online lecture.\nImportant points were underlined clearly.\nA list of questions formed below.\nHer focus never wavered once.\nUnderstanding deepened with each slide.",
+  "He rearranged the furniture in the living room.\nSpace opened up near the window.\nA cozy reading nook took shape.\nThrow pillows and a lamp completed it.\nIt became his new favorite spot.",
+  "She edited photos from her last trip.\nLighting and contrast were adjusted precisely.\nEach memory brightened on screen.\nShe organized them in a new album.\nSharing them brought joy to others.",
+  "They practiced their lines for the play.\nTiming and expression were rehearsed.\nCorrections were taken constructively.\nThe final scene drew loud applause.\nMonths of hard work paid off.",
+  "He double-checked the travel itinerary.\nFlight times and gate numbers aligned.\nTickets were stored in his phone.\nThe suitcase was zipped and tagged.\nExcitement buzzed through him.",
+  "She baked cookies from a family recipe.\nIngredients were mixed with care.\nThe oven warmed the whole kitchen.\nGolden edges meant they were ready.\nThe first bite brought back memories.",
+  "He swept the leaves from the porch.\nAutumn colors covered every corner.\nThe broom moved in wide strokes.\nNeighbors waved as they passed.\nThe season brought a crisp charm.",
+  "She planned a surprise party with friends.\nDecorations were hidden in the closet.\nThe cake was stored at a neighbor’s.\nInvitations were sent discreetly.\nIt would be a night to remember.",
+  "He prepared for his job interview.\nClothes were ironed the night before.\nHe rehearsed answers aloud.\nThe resume was printed cleanly.\nConfidence steadied his nerves.",
+  "She learned to play a new song.\nEach chord became smoother with practice.\nHer fingers moved with rhythm.\nThe melody filled the quiet room.\nMusic made her feel alive.",
+  "They built a treehouse together.\nWood panels were measured and nailed.\nRopes and ladders were secured tightly.\nSnacks and pillows filled the space.\nA childhood dream was realized.",
+  "He updated the team via email.\nTasks were outlined clearly and simply.\nDeadlines were bolded for clarity.\nHe attached the project timeline.\nCommunication kept everyone on track.",
+  "She restocked the home office supplies.\nPens and paper were arranged neatly.\nSticky notes filled the drawer.\nA calendar hung by the desk.\nOrganization made work smoother.",
+  "He rewired the broken lamp.\nWires were stripped and joined carefully.\nThe bulb flickered to life again.\nTools were packed away afterward.\nFixing things gave him satisfaction.",
+  "She mapped out her fitness routine.\nExercises were split by days.\nA timer helped maintain pace.\nProgress was logged after each set.\nDiscipline turned into habit.",
+  "They painted a mural on the school wall.\nColors splashed across bricks in patterns.\nStudents added shapes and messages.\nTeachers admired the finished work.\nArt brought the community together.",
+  "He created a spreadsheet to track habits.\nRows for water, sleep, and reading.\nDaily ticks marked his success.\nTrends appeared over the weeks.\nAwareness brought positive change.",
+  "She decorated the dining table beautifully.\nPlates and candles were placed perfectly.\nA centerpiece of flowers stood tall.\nGuests arrived with smiles and laughter.\nThe evening felt special and warm.",
+  "He researched local history for his project.\nOld photos were scanned into slides.\nInterviews were transcribed by hand.\nFacts were double-checked online.\nThe story came alive on paper.",
+  "She dusted the bookshelf row by row.\nTitles ranged from classics to fantasy.\nBookmarks peeked from dog-eared pages.\nShe paused to reread a passage.\nBooks always felt like old friends.",
+  "They practiced mindfulness in silence.\nBreaths were counted slowly and deeply.\nThoughts drifted in and out.\nThe room felt calm and grounded.\nPeace settled in their hearts.",
+  "He timed his morning routine precisely.\nEach minute was accounted for.\nCoffee, shower, and breakfast aligned.\nShoes were tied at the door.\nPunctuality made the commute smooth.",
+  "She arranged flowers into a bouquet.\nColors blended like a sunset.\nEach stem was trimmed neatly.\nRibbon held them in place.\nThey were ready for the celebration.",
+  "They camped beneath a sky of stars.\nThe fire crackled in the dark.\nStories echoed across the clearing.\nBlankets wrapped them in warmth.\nThe moment was unforgettable.",
+  "He recorded a tutorial for his channel.\nScript and visuals were synced.\nThe mic captured every detail.\nEdits polished the final cut.\nFollowers appreciated the clarity.",
+  "She wrote letters to friends abroad.\nPostcards featured scenic landscapes.\nStamps were pressed into corners.\nInk smudged on the last line.\nPersonal notes bridged the distance.",
+  "They rehearsed their wedding vows.\nEach word was chosen with care.\nLaughter and tears were shared.\nFamily listened with joy.\nThe big day drew near.",
+  "He wrote a poem late at night.\nLines flowed with honest emotion.\nRhymes found their rhythm easily.\nThe page glowed under the lamp.\nPoetry captured what words could not."
+ 
+      ] 
+  };
+    
+
+    let currentQuote = "";
+    let startTime = null;
+    let finished = false;
+
+    const quoteEl = document.getElementById("quote");
+    const inputEl = document.getElementById("input");
+    const difficultyEl = document.getElementById("difficulty");
+    const resultsEl = document.getElementById("results");
+
+    function startTyping() {
+      const level = difficultyEl.value;
+      const levelQuotes = quotes[level];
+      const randomIndex = Math.floor(Math.random() * levelQuotes.length);
+      currentQuote = levelQuotes[randomIndex];
+      quoteEl.textContent = currentQuote;
+      inputEl.value = "";
+      inputEl.disabled = false;
+      inputEl.focus();
+      startTime = new Date();
+      finished = false;
+      resultsEl.innerHTML = "";
+    }
+
+    inputEl.addEventListener("input", () => {
+      const typedText = inputEl.value;
+
+      if (!finished && typedText.trim().length >= currentQuote.length) {
+        finished = true;
+        const endTime = new Date();
+        const timeTaken = (endTime - startTime) / 1000;
+
+        const wordCount = currentQuote.trim().split(/\s+/).length;
+        const wpm = Math.round((wordCount / timeTaken) * 60);
+
+        let correctChars = 0;
+        const minLen = Math.min(currentQuote.length, typedText.length);
+        for (let i = 0; i < minLen; i++) {
+          if (typedText[i] === currentQuote[i]) correctChars++;
+        }
+
+        const accuracy = Math.round((correctChars / currentQuote.length) * 100);
+
+        resultsEl.innerHTML = `Speed: ${wpm} WPM | Accuracy: ${accuracy}%<br/>`;
+        let comment = "";
+        if (wpm < 20) {
+          comment = "Sohag, you are too slow. Increase your speed.";
+        } else if (wpm < 40) {
+          comment = "Sohag, you have quite improved but still you have to increase your speed.";
+        } else {
+          comment = "Congratulations Sohag! Your typing speed is totally amazing. Type more if you want more perfection.";
+        }
+
+        resultsEl.innerHTML += `<p>${comment}</p>`;
+        inputEl.disabled = true;
+      }
+    });
+
+    window.onload = () => {
+      quoteEl.textContent = "";
+      inputEl.value = "";
+      inputEl.disabled = true;
+    };
+    
+  </script>
+  
+</body>
+
+</html>
